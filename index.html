@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Little Free Pantry Initiative | Lakewood Rotary</title>
 <meta name="description" content="Lakewood Rotary's Little Free Pantry project provides 24/7 barrier-free access to food and hygiene essentials across Lakewood, Tillicum, and Steilacoom, WA.">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet.css" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
     --rotary-blue: #003366;
@@ -30,55 +30,6 @@
     line-height: 1.7;
   }
 
-  /* ── Hero ── */
-  .hero {
-    position: relative;
-    background: var(--rotary-blue);
-    color: white;
-    padding: 5rem 2rem 4rem;
-    text-align: center;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse at 30% 80%, rgba(247,168,27,0.15) 0%, transparent 60%),
-      radial-gradient(ellipse at 70% 20%, rgba(58,125,68,0.1) 0%, transparent 50%);
-  }
-  .hero-inner { position: relative; max-width: 800px; margin: 0 auto; }
-  .hero-tag {
-    display: inline-block;
-    background: var(--rotary-gold);
-    color: var(--rotary-blue);
-    font-weight: 700;
-    font-size: 0.75rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    padding: 0.35rem 1rem;
-    border-radius: 2px;
-    margin-bottom: 1.5rem;
-  }
-  .hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-weight: 900;
-    font-size: clamp(2.2rem, 5vw, 3.6rem);
-    line-height: 1.15;
-    margin-bottom: 1rem;
-  }
-  .hero-sub {
-    font-size: 1.15rem;
-    font-weight: 300;
-    max-width: 600px;
-    margin: 0 auto;
-    opacity: 0.9;
-  }
-  .hero-stripe {
-    height: 6px;
-    background: linear-gradient(90deg, var(--rotary-gold) 0%, var(--rotary-gold) 40%, var(--accent-green) 100%);
-  }
-
   /* ── Layout ── */
   .container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
   section { padding: 3.5rem 0; }
@@ -92,30 +43,6 @@
   }
   h2 .gold { color: var(--rotary-gold); }
   p + p { margin-top: 1rem; }
-
-  /* ── Stats bar ── */
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 1px;
-    background: var(--rotary-blue);
-    border-radius: 6px;
-    overflow: hidden;
-    margin: 2.5rem 0;
-  }
-  .stat {
-    background: var(--rotary-light);
-    padding: 1.5rem 1rem;
-    text-align: center;
-  }
-  .stat-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.4rem;
-    font-weight: 900;
-    color: var(--rotary-blue);
-    line-height: 1;
-  }
-  .stat-label { font-size: 0.85rem; color: var(--text-light); margin-top: 0.25rem; }
 
   /* ── Photo grid ── */
   .photo-grid {
@@ -147,128 +74,6 @@
     margin: 0 0 1rem 1.5rem;
     border-radius: 6px;
     border: 3px solid var(--rotary-gold);
-  }
-
-  /* ── Map section ── */
-  .map-section { background: var(--section-bg); padding: 3.5rem 0; }
-  #map {
-    height: 520px;
-    border-radius: 8px;
-    border: 3px solid var(--rotary-blue);
-    margin-top: 1.5rem;
-    z-index: 1;
-  }
-
-  /* Leaflet popup — Rotary branded */
-  .leaflet-popup-content-wrapper {
-    border-radius: 6px !important;
-    padding: 0 !important;
-    overflow: hidden;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.2) !important;
-    border: none !important;
-  }
-  .leaflet-popup-content {
-    margin: 0 !important;
-    font-family: 'Source Sans 3', sans-serif;
-    font-size: 0.9rem;
-    line-height: 1.5;
-    min-width: 240px;
-  }
-  .leaflet-popup-tip { box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important; }
-  .popup-header {
-    padding: 0.65rem 1rem;
-    color: white;
-    font-weight: 700;
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .popup-header.pantry { background: var(--rotary-blue); }
-  .popup-header.dropoff { background: var(--accent-green); }
-  .popup-body { padding: 0.75rem 1rem 1rem; }
-  .popup-name {
-    font-family: 'Playfair Display', serif;
-    font-weight: 700;
-    font-size: 1.05rem;
-    color: var(--rotary-blue);
-    margin-bottom: 0.3rem;
-  }
-  .popup-addr { color: var(--text-light); font-size: 0.85rem; }
-  .popup-note {
-    font-size: 0.8rem;
-    font-style: italic;
-    color: var(--rotary-gold);
-    font-weight: 600;
-    margin-top: 0.4rem;
-  }
-  .popup-cta {
-    display: flex;
-    gap: 0.5rem;
-    margin-top: 0.65rem;
-    padding-top: 0.65rem;
-    border-top: 1px solid #eee;
-  }
-  .popup-btn {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-decoration: none;
-    padding: 0.3rem 0.7rem;
-    border-radius: 3px;
-    transition: opacity 0.15s;
-  }
-  .popup-btn:hover { opacity: 0.85; }
-  .popup-btn-blue { background: var(--rotary-blue); color: white; }
-  .popup-btn-gold { background: var(--rotary-gold); color: var(--rotary-blue); }
-
-  /* Rotary control on map */
-  .rotary-control {
-    background: white;
-    padding: 6px 10px;
-    border-radius: 4px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-    font-family: 'Source Sans 3', sans-serif;
-    font-size: 0.7rem;
-    color: var(--rotary-blue);
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .map-legend {
-    display: flex;
-    gap: 1.5rem;
-    margin-top: 1rem;
-    font-size: 0.85rem;
-    color: var(--text-light);
-    flex-wrap: wrap;
-  }
-  .legend-dot {
-    display: inline-block;
-    width: 12px; height: 12px;
-    border-radius: 50%;
-    margin-right: 0.4rem;
-    vertical-align: middle;
-  }
-
-  /* ── Original map toggle ── */
-  .original-map { margin-top: 2.5rem; }
-  .original-map summary {
-    cursor: pointer;
-    font-weight: 600;
-    color: var(--rotary-blue);
-    font-size: 0.95rem;
-    padding: 0.75rem 0;
-  }
-  .original-map img {
-    width: 100%;
-    border-radius: 6px;
-    border: 2px solid #ddd;
-    margin-top: 0.75rem;
   }
 
   /* ── Blockquote ── */
@@ -374,8 +179,6 @@
 
   /* ── Responsive ── */
   @media (max-width: 700px) {
-    .hero { padding: 3rem 1.25rem 2.5rem; }
-    #map { height: 380px; }
     section { padding: 2.5rem 0; }
     .photo-grid { grid-template-columns: repeat(2, 1fr); }
     .photo-grid img { height: 180px; }
@@ -383,32 +186,175 @@
     .qr-section { flex-direction: column; text-align: center; }
   }
 </style>
+<link rel="stylesheet" href="finder.css">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="tools.css">
 </head>
 <body>
-<nav class="bg-bar" aria-label="brooksgroves.com"><a href="https://brooksgroves.com/">&larr; brooksgroves.com</a><a href="https://brooksgroves.com/blog/little-free-pantry-post.html">The story</a><a href="https://brooksgroves.com/maps.html">Maps</a><a href="https://github.com/bdgroves/little-free-pantry">Code</a></nav><style>.bg-bar{display:flex;flex-wrap:wrap;gap:4px 16px;position:relative;z-index:950;padding:8px 16px 0;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em}.bg-bar a{color:inherit;opacity:.65;text-decoration:none}.bg-bar a:hover,.bg-bar a:focus-visible{opacity:1;text-decoration:underline}</style>
-
-<!-- ═══ HERO ═══ -->
-<div class="hero">
-  <div class="hero-inner">
-    <span class="hero-tag">Rotary Club of Lakewood &middot; District 5020</span>
-    <h1>Little Free Pantry Initiative</h1>
-    <p class="hero-sub">Providing 24/7 barrier-free access to food and hygiene essentials across Lakewood, Tillicum, and Steilacoom since 2020.</p>
+<nav class="site-links" aria-label="brooksgroves.com">
+  <a href="https://brooksgroves.com/">← brooksgroves.com</a>
+  <a href="https://brooksgroves.com/blog/little-free-pantry-post.html">The story</a>
+  <a href="https://brooksgroves.com/maps.html">Maps</a>
+  <a href="https://github.com/bdgroves/little-free-pantry">Code</a>
+</nav>
+<header class="masthead">
+  <div class="banner">
+    <div class="kicker">Rotary Club of Lakewood</div>
+    <h1>Little Free <em>Pantry</em></h1>
+    <p>Lakewood, Tillicum &amp; Steilacoom, WA</p>
   </div>
-</div>
-<div class="hero-stripe"></div>
-
-<!-- ═══ STATS ═══ -->
-<div class="container">
-  <div class="stats">
-    <div class="stat"><div class="stat-num">7</div><div class="stat-label">Pantries</div></div>
-    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Communities</div></div>
-    <div class="stat"><div class="stat-num">5</div><div class="stat-label">Drop-off Sites</div></div>
-    <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Access</div></div>
+</header>
+<nav class="pages" aria-label="Choose a map or tool">
+  <button data-pane="finder" aria-pressed="true">Find &amp; give</button>
+  <button data-pane="impact" aria-pressed="false">Walking access</button>
+  <button data-pane="crew" aria-pressed="false">Volunteers</button>
+  <button data-pane="resources" aria-pressed="false">Downloads</button>
+</nav>
+<section id="resources" class="workspace" hidden>
+  <div class="panel-title"><div><div class="eyebrow">Rotary Club of Lakewood · December 2026</div>
+  <h2>Maps, reports &amp; print materials</h2></div></div>
+  <div class="reading">
+    <article>
+      <a href="downloads/Lakewood-Rotary-Pantry-Report.pdf" class="cover" aria-label="Open the Rotary team report"><img src="assets/report-preview.jpg" alt="Cover of the December 2026 Little Free Pantry report" loading="lazy"></a>
+      <div>
+        <div class="eyebrow">Club report · 5 pages</div>
+        <h3>Where we started, where we are and where we could go</h3>
+        <p>Two promising locations are close to addresses on the 2021 flyer. The report compares the maps and lays out a 30-day plan for checking access before choosing a host.</p>
+        <a class="readpdf" href="downloads/Lakewood-Rotary-Pantry-Report.pdf">Read the report (PDF)</a>
+      </div>
+    </article>
+    <article>
+      <a href="downloads/Lakewood-Pantry-Poster.pdf" class="cover" aria-label="Open the print poster"><img src="assets/poster-preview.jpg" alt="Illustrated pantry with Mount Rainier and a lake at sunset" loading="lazy"></a>
+      <div>
+        <div class="eyebrow">Community poster · 11 × 17 in</div>
+        <h3>Give what you can. Take what you need.</h3>
+        <p>Print a copy for a bulletin board or donation drive. The QR code opens the pantry finder.</p>
+        <a class="readpdf" href="downloads/Lakewood-Pantry-Poster.pdf">Open the poster (PDF)</a>
+      </div>
+    </article>
   </div>
-</div>
+  <div class="filelinks">
+    <div><h3>For neighbors and volunteers</h3>
+      <a href="downloads/Lakewood-Pantry-Guide.pdf">Pantry and donation maps <span>PDF · 2 pages</span></a>
+      <a href="downloads/Cabinet-Check-Labels.pdf">Cabinet check labels <span>PDF · 7 QR codes</span></a>
+      <p>Each code opens a site’s volunteer check. These checks stay on the device used to record them.</p>
+      <a href="assets/LFP_map_original.pdf">Original December 2025 map <span>PDF</span></a>
+    </div>
+    <div><h3>For planning and outreach</h3>
+      <a href="downloads/Pantry-Opportunities.pdf">Walking access study <span>PDF · 3 pages</span></a>
+      <a href="analysis/stop-comparison.csv" download>All 286 transit stop comparisons <span>CSV</span></a>
+      <a href="downloads/Pantry-Atlas.html" download>Offline atlas <span>HTML</span></a>
+      <p>Save the HTML file and open it in a browser. Online basemaps, directions and linked documents require internet access.</p>
+      <a href="https://github.com/bdgroves/little-free-pantry">Source code and methods <span>GitHub</span></a>
+    </div>
+  </div>
+</section>
+<section id="impact" class="workspace" hidden>
+ <header class="panel-title">
+  <div><div class="eyebrow">Lakewood &amp; Steilacoom · Site planning</div>
+   <h2>Where could a pantry help?</h2></div>
+  <div class="choices">
+    <label>Walk time<select id="duration"><option value="5">5 min</option><option value="10">10 min</option><option value="15" selected>15 min</option><option value="20">20 min</option></select></label>
+    <label>Walking pace<select id="pace"><option value="80">3.0 mph</option><option value="65">2.4 mph</option></select></label>
+  </div>
+ </header>
+ <div id="stats" aria-live="polite"></div>
+ <div class="scenario">
+  <div class="planning">
+   <div id="regionmap" aria-label="Walking access by populated Census block"></div>
+   <div class="mapkey"><span>Current reach</span><span>Added reach</span><span>Beyond reach</span><span>Unmodeled</span></div>
+   <button id="whole">Full area</button>
+   <div id="readout" role="status">Each dot represents a populated 2020 Census block. Select one for details.</div>
+  </div>
+  <aside class="picks">
+   <header><h3>Test a location</h3><button id="clear">Clear all</button></header>
+   <p>Check one or more areas. Each figure shows what that area adds on its own. The total counts each block once.</p>
+   <div id="shortlist"></div>
+   <label for="other">Explore all 286 transit stops</label>
+   <select id="other"></select>
+   <div id="extras"></div>
+  </aside>
+ </div>
+ <p class="caption">Planning scenarios only. The lettered locations are transit stops used to test surrounding neighborhoods. No host or cabinet is confirmed there. <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · US Census Bureau · Pierce Transit</p>
+ <div class="insights">
+   <div><div class="eyebrow">Field notes</div><h3 id="focusTitle"></h3><p id="focusInfo"></p><p id="context"></p><p><a href="downloads/Lakewood-Rotary-Pantry-Report.pdf">Read the Rotary report and compare the earlier sites (PDF)</a></p><a href="https://cityoflakewood.us/wp-content/uploads/2026/01/5-YR-2025-29-Consolidated-Plan-FY-2025-AAP-Final-7-1-25.pdf">City plan</a> · <a href="https://custer.cloverpark.k12.wa.us/302789_2?articleID=56347">Custer pantry</a> · <a href="https://nourishpc.org/contact-us/">Nourish</a></div>
+   <div><h3>Current pantry sites</h3><p>Choose a site to highlight its reach. The two Tillicum sites share many blocks.</p><div id="siteStats"></div></div>
+ </div>
+ <details><summary>How we measured walking access</summary>
+  <p>We measured shortest paths on a December 21, 2026 <a href="https://download.geofabrik.de/north-america/us/washington.html">OpenStreetMap</a> street and path network, including access links at both ends. The two pace settings use 80 and 65 meters per minute. No waiting time, hills or verified sidewalk conditions are included. Some streets may be unsuitable for walking.</p>
+  <p>Each of 632 populated 2020 Census blocks is represented by its internal point, inside 2024 Lakewood or Steilacoom boundaries. Seven points with long links or crossings of motorway lines or water were left unmodeled (1,221 residents). All 70,339 residents remain in the denominator. A big apartment block can change the results abruptly. No individual addresses or visitor data are used.</p>
+  <p>Each <a href="https://mobilitydatabase.org/feeds/gtfs/mdb-265">Pierce Transit stop</a> is a comparison point, including opposite directions. The shortlist prioritizes additional 15-minute reach at 80 m/min, skipping stops within 1.25 km of another selection. Tract figures are <a href="https://www.census.gov/programs-surveys/acs/data/summary-file.2024.html">2020–24 ACS</a> estimates for the stop's tract, with sampling error. They do not measure pantry use or food insecurity. Other food programs are outside the Rotary baseline.</p>
+ </details>
+</section>
+<section id="crew" class="workspace" hidden>
+ <header class="panel-title"><div><div class="eyebrow">Rotary Club of Lakewood · Volunteer tools</div><h2>Plan a stocking run</h2></div><button id="printRun">Print checklist</button></header>
+ <div class="runs">
+  <div><h3>Cabinet checks</h3><p id="privacy">Checks stay in this browser and expire after 24 hours. Record only what you see at the cabinet.</p><p><a href="downloads/Cabinet-Check-Labels.pdf">Print the site QR labels (PDF)</a></p>
+   <label id="team" hidden>Volunteer key <input type="password" autocomplete="off" id="teamKey" placeholder="Required to post"></label><p role="status" id="sync"></p><div id="reports"></div>
+   <button id="allStops">Select all</button> <button id="urgent">Low, empty or repair</button> <button id="export">Export checks</button>
+  </div>
+  <div><h3>Suggested driving order</h3><label>First visit <select id="start"></select></label><div id="route"></div>
+   <p class="caption">The order minimizes estimated road distance for the selected stops with no return leg. The model omits traffic, turn restrictions and temporary closures. Use live directions before driving.</p>
+   <details><summary>What to bring</summary><p>Pop-top cans, beans, peanut butter, granola bars and applesauce cups. Check expiration dates and packaging before stocking.</p></details>
+  </div>
+ </div>
+</section>
+
+<section id="finder" aria-label="Little Free Pantry location finder">
+  <div class="tools">
+    <div class="modes" role="group" aria-label="Show locations">
+      <button id="food" type="button" aria-pressed="true">Pantries <span>7</span></button>
+      <button id="give" type="button" aria-pressed="false">Donation drop-offs <span>5</span></button>
+    </div>
+    <select id="language" aria-label="Map language / Idioma del mapa / Язык карты">
+      <option value="en" lang="en">English</option>
+      <option value="es" lang="es">Español</option>
+      <option value="ru" lang="ru">Русский</option>
+    </select>
+    <button id="near" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg>
+      <span>Nearest to me</span>
+    </button>
+    <button id="print" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5m-12 9H2V8h20v9h-4M6 13h12v8H6zM17 10.5h2"/></svg>Print map
+    </button>
+  </div>
+  <p role="status" id="message"></p>
+  <div class="guide">
+    <div id="paper" aria-hidden="true"></div>
+    <div class="canvas">
+      <div id="map" aria-label="Interactive map of pantry locations"></div>
+      <label class="layers">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+        <select id="layer" aria-label="Map style">
+          <option value="atlas">Illustrated</option><option value="streets">Streets</option>
+          <option value="satellite">Satellite</option><option value="light">Light</option>
+        </select>
+      </label>
+      <div class="north" aria-hidden="true">N<svg viewBox="0 0 32 40"><path d="M16 1 28 36 16 29 4 36Z" fill="#123b51"/><path d="M16 6V27L25 33Z" fill="#fff"/></svg></div>
+      <div class="zoom">
+        <button id="fit" title="Show all locations" aria-label="Show all locations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></button>
+        <button id="closer" aria-label="Zoom in">+</button>
+        <button id="farther" aria-label="Zoom out">−</button>
+      </div>
+    </div>
+    <div class="directory">
+      <div id="notice"></div>
+      <ol id="places" aria-label="Locations"></ol>
+    </div>
+  </div>
+  <noscript>Open the <a href="assets/LFP_map_original.pdf">original pantry map and address list</a>. Enable JavaScript for all sites and directions.</noscript>
+  <div class="credits" lang="en"><span>Map by <a href="https://brooksgroves.com/">Brooks Groves</a> · OpenStreetMap · US Census Bureau</span>
+    <a href="assets/LFP_map_original.pdf" target="_blank" rel="noopener">Original map · Dec 2025 (PDF)</a>
+  </div>
+  <details lang="en"><summary>Map sources &amp; access</summary>
+    <p>Based on the project coordinates, OpenStreetMap roads and parks, and Census TIGER/Line water geometry. The illustration shows selected landmarks for orientation. Use Streets or Directions for a closer look. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, US Census Bureau and Esri imagery partners. <a href="https://lakewoodrotary.com/little-free-pantry-initiative/">Lakewood Rotary</a> reports eight pantries at seven sites. Drop-off sites follow their own hours.</p>
+  </details>
+</section>
 
 <!-- ═══ PHOTO GRID ═══ -->
 <div class="container">
+  <div class="club-link"><span><b>Little Free Pantry · December 2026</b>Where we started, where we are and where we could go</span><a href="downloads/Lakewood-Rotary-Pantry-Report.pdf">Rotary report (PDF)</a></div>
   <div class="photo-grid">
     <img src="assets/pantry-full.jpg" alt="Little Free Pantry — white cabinet style, fully stocked with boxes of donations below">
     <img src="assets/pantry-shelves.jpg" alt="Close-up of pantry shelves packed with canned goods, soups, rice, and hygiene items">
@@ -436,27 +382,9 @@
     </blockquote>
 
     <div class="callout">
-      <h3>Food Deserts Are Real</h3>
-      <p>Many neighborhoods in our area lack convenient access to affordable, nutritious food. The Little Free Pantries place resources directly where people live, removing the barriers of distance and transportation that define food deserts. Want to learn more about struggling families in your area? Check the <a href="https://www.unitedforalice.org/" target="_blank">ALICE database</a>.</p>
+      <h3>How far is the walk?</h3>
+      <p>A lake, a freeway or a long walk to the nearest crossing can put a pantry out of reach. <a href="#impact">Explore walking access</a> to see how the trip changes at different speeds, or visit <a href="https://www.unitedforalice.org/">United For ALICE</a> for more on household budgets.</p>
     </div>
-  </div>
-</section>
-
-<!-- ═══ INTERACTIVE MAP ═══ -->
-<section class="map-section">
-  <div class="container">
-    <h2>Pantry <span class="gold">Locations</span></h2>
-    <p>Seven pantries across Lakewood, Tillicum, and Steilacoom—plus five community drop-off collection sites. Click any marker for details and directions.</p>
-    <div id="map"></div>
-    <div class="map-legend">
-      <span><span class="legend-dot" style="background:var(--rotary-gold)"></span> Pantry Location</span>
-      <span><span class="legend-dot" style="background:var(--accent-green)"></span> Drop-off Collection Site</span>
-    </div>
-
-    <details class="original-map">
-      <summary>&#128506; View Original PDF Map (December 2025)</summary>
-      <img src="assets/LFP_map_original.png" alt="Original Little Free Pantry location map by Brooks Groves, December 2025">
-    </details>
   </div>
 </section>
 
@@ -469,7 +397,7 @@
 
     <div class="grant-box">
       <h3>&#127942; District Grant in Action</h3>
-      <p>A recent $5,000 combined grant (Club $2,500 + District $2,500) purchased bulk staples from Dollar Tree—38 cases of peanut butter, 31 cases of white chicken, 28 cases of baked beans, and much more. Some items will last six months.</p>
+      <p>Lakewood Rotary and the district each contributed $2,500 to a bulk purchase of pantry staples. The order included 38 cases of peanut butter, 31 cases of white chicken and 28 cases of baked beans.</p>
     </div>
 
     <h2>Most <span class="gold">Needed</span> Items</h2>
@@ -519,119 +447,13 @@
 </footer>
 
 <!-- ═══ LEAFLET MAP ═══ -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-// ── Map init ──
-const lfpMap = L.map('map', { zoomControl: false }).setView([47.155, -122.555], 12);
-L.control.zoom({ position: 'topright' }).addTo(lfpMap);
-
-// ── Basemaps: Esri's public tile services, no API key needed ──
-const esri = (svc, opts = {}) => L.tileLayer(
-  `https://server.arcgisonline.com/ArcGIS/rest/services/${svc}/MapServer/tile/{z}/{y}/{x}`,
-  { maxZoom: 19, attribution: 'Tiles &copy; Esri', ...opts });
-const streets = esri('World_Street_Map', { attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors' });
-const satellite = L.layerGroup([
-  esri('World_Imagery', { attribution: 'Tiles &copy; Esri &mdash; Esri, Maxar, Earthstar Geographics, USDA, USGS' }),
-  esri('Reference/World_Transportation', { attribution: '' }),
-  esri('Reference/World_Boundaries_and_Places', { attribution: '' })
-]);
-const light = L.layerGroup([
-  esri('Canvas/World_Light_Gray_Base', { maxNativeZoom: 16, attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors' }),
-  esri('Canvas/World_Light_Gray_Reference', { maxNativeZoom: 16, attribution: '' })
-]);
-streets.addTo(lfpMap);
-L.control.layers({ 'Streets': streets, 'Satellite': satellite, 'Light': light }, null, { position: 'topright' }).addTo(lfpMap);
-
-// ── Rotary branding control ──
-const RotaryCtrl = L.Control.extend({
-  options: { position: 'bottomleft' },
-  onAdd() {
-    const d = L.DomUtil.create('div', 'rotary-control');
-    d.innerHTML = `<svg width="18" height="18" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#F7A81B" stroke="#003366" stroke-width="2.5"/><circle cx="20" cy="20" r="6.5" fill="#003366"/><circle cx="20" cy="20" r="3" fill="#F7A81B"/></svg> Rotary Club of Lakewood`;
-    return d;
-  }
-});
-new RotaryCtrl().addTo(lfpMap);
-
-// ── Marker factories ──
-function pantryIcon() {
-  return L.divIcon({ className: '', iconSize: [34, 44], iconAnchor: [17, 44], popupAnchor: [0, -42],
-    html: `<svg width="34" height="44" viewBox="0 0 34 44"><defs><filter id="ps"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.3"/></filter></defs><path d="M17 0C7.6 0 0 7.6 0 17c0 13 17 27 17 27s17-14 17-27C34 7.6 26.4 0 17 0z" fill="#003366" filter="url(#ps)"/><circle cx="17" cy="16" r="11" fill="#F7A81B"/><circle cx="17" cy="16" r="4.5" fill="#003366"/><circle cx="17" cy="16" r="2" fill="#F7A81B"/></svg>`
-  });
-}
-
-function dropoffIcon() {
-  return L.divIcon({ className: '', iconSize: [30, 40], iconAnchor: [15, 40], popupAnchor: [0, -38],
-    html: `<svg width="30" height="40" viewBox="0 0 30 40"><defs><filter id="ds"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.25"/></filter></defs><path d="M15 0C6.7 0 0 6.7 0 15c0 11.5 15 25 15 25s15-13.5 15-25C30 6.7 23.3 0 15 0z" fill="#3A7D44" filter="url(#ds)"/><circle cx="15" cy="14" r="7" fill="white"/><rect x="12" y="10" width="6" height="8" rx="1" fill="#3A7D44"/><rect x="11" y="10" width="8" height="2" rx="1" fill="#3A7D44"/></svg>`
-  });
-}
-
-// ── Popup HTML ──
-const gearSvg = `<svg width="14" height="14" viewBox="0 0 40 40"><circle cx="20" cy="20" r="12" fill="rgba(255,255,255,0.25)"/><circle cx="20" cy="20" r="5" fill="white"/></svg>`;
-const boxSvg = `<svg width="14" height="14" viewBox="0 0 40 40"><rect x="8" y="14" width="24" height="16" rx="2" fill="rgba(255,255,255,0.3)"/><rect x="6" y="12" width="28" height="6" rx="2" fill="white" opacity="0.6"/></svg>`;
-
-function dirUrl(lat, lng) {
-  return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
-}
-
-function pantryPopup(p) {
-  const note = p.note ? `<div class="popup-note">${p.note}</div>` : '';
-  return `<div class="popup-header pantry">${gearSvg} LITTLE FREE PANTRY</div>
-    <div class="popup-body">
-      <div class="popup-name">${p.name}</div>
-      <div class="popup-addr">${p.addr}</div>
-      ${note}
-      <div class="popup-cta">
-        <a class="popup-btn popup-btn-blue" href="${dirUrl(p.lat, p.lng)}" target="_blank">Directions</a>
-        <a class="popup-btn popup-btn-gold" href="https://lakewoodrotary.com/little-free-pantry-initiative/" target="_blank">Donate</a>
-      </div>
-    </div>`;
-}
-
-function dropoffPopup(d) {
-  return `<div class="popup-header dropoff">${boxSvg} DROP-OFF COLLECTION SITE</div>
-    <div class="popup-body">
-      <div class="popup-name">${d.name}</div>
-      <div class="popup-addr">${d.addr}</div>
-      <div class="popup-cta">
-        <a class="popup-btn popup-btn-blue" href="${dirUrl(d.lat, d.lng)}" target="_blank">Directions</a>
-      </div>
-    </div>`;
-}
-
-// ── Data: 7 pantry locations ──
-const pantries = [
-  { id: 1, lat: 47.164124, lng: -122.551355, name: 'Lakewood Presbyterian Church', addr: '8601 104th St SW, Lakewood, WA' },
-  { id: 2, lat: 47.125996, lng: -122.556594, name: 'Kings Chapel Tillicum', addr: '14511 W Thorne Ln SW, Tillicum, WA' },
-  { id: 3, lat: 47.144428, lng: -122.555898, name: '8903 Newgrove Ave SW', addr: '8903 Newgrove Ave SW, Lakewood, WA' },
-  { id: 4, lat: 47.123921, lng: -122.554310, name: 'Tillicum Community Center', addr: '14916 Washington Ave SW, Tillicum, WA' },
-  { id: 5, lat: 47.143468, lng: -122.501038, name: 'Springbrook Park', addr: '12601 Addison St SW, Lakewood, WA' },
-  { id: 6, lat: 47.170679, lng: -122.592245, name: 'Steilacoom Community Center', addr: '2301 Worthington St, Steilacoom, WA' },
-  { id: 7, lat: 47.174790, lng: -122.514611, name: 'Living Access Support Alliance', addr: '8956 Gravelly Lake Dr SW, Lakewood, WA' }
-];
-
-const dropoffs = [
-  { name: 'The Y',                       lat: 47.168899, lng: -122.505220, addr: '9715 Lakewood Dr SW, Lakewood, WA 98499' },
-  { name: 'Crunch Fitness',              lat: 47.165459, lng: -122.519296, addr: '6111 Lakewood Towne Center Blvd SW, Lakewood, WA 98499' },
-  { name: 'Little Church on the Prairie', lat: 47.169722, lng: -122.522778, addr: '6310 Motor Ave SW, Lakewood, WA 98499' },
-  { name: 'Christ Lutheran Church',       lat: 47.156294, lng: -122.546600, addr: '8211 112th St SW, Lakewood, WA 98498' },
-  { name: 'Lakeview Power Offices',       lat: 47.152873, lng: -122.503665, addr: '11509 Bridgeport Way SW, Lakewood, WA 98499' }
-];
-
-// ── Place markers ──
-const all = [];
-pantries.forEach(p => {
-  all.push(L.marker([p.lat, p.lng], { icon: pantryIcon() }).addTo(lfpMap)
-    .bindPopup(pantryPopup(p), { maxWidth: 300, closeButton: true }));
-});
-dropoffs.forEach(d => {
-  all.push(L.marker([d.lat, d.lng], { icon: dropoffIcon() }).addTo(lfpMap)
-    .bindPopup(dropoffPopup(d), { maxWidth: 300, closeButton: true }));
-});
-
-// Fit bounds
-if (all.length) lfpMap.fitBounds(L.featureGroup(all).getBounds().pad(0.12));
-</script>
+<script src="vendor/leaflet.js"></script>
+<script src="field.js"></script>
+<script src="access.js"></script>
+<script src="finder.js"></script>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="planning.js"></script>
+<script src="volunteers.js"></script>
 <script src="https://brooksgroves.com/js/site-footer.js" defer></script>
 </body>
 </html>
